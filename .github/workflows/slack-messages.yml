@@ -5,11 +5,11 @@ on:
       - labeled
 jobs:
   post-slack-message:
+    if: github.event.label.name == 'security'
     runs-on: ubuntu-latest
     steps:
       - name: Post a slack message when PR contains security changes
         uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
-        if: github.event.label.name == 'security'
         with:
           method: chat.postMessage
           token: ${{ secrets.SLACK_BOT_TOKEN }}
